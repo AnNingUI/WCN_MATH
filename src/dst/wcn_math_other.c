@@ -2961,10 +2961,10 @@ void WMATH_CALL(Vec4, transform_mat4)(DST_VEC4, WMATH_TYPE(Vec4) v, WMATH_TYPE(M
     vfloat32m1_t mul3 = __riscv_vfmul_vv_f32m1(row3, vec_v, vl);
 
     // 横向加法
-    float x = wcn_rvv_lane(__riscv_vfredusum_vs_f32m1_f32m1(mul0, __riscv_vfmv_v_f_f32m1(0.0f, 1), vl), vl, vl);
-    float y = wcn_rvv_lane(__riscv_vfredusum_vs_f32m1_f32m1(mul1, __riscv_vfmv_v_f_f32m1(0.0f, 1), vl), vl, vl);
-    float z = wcn_rvv_lane(__riscv_vfredusum_vs_f32m1_f32m1(mul2, __riscv_vfmv_v_f_f32m1(0.0f, 1), vl), vl, vl);
-    float w = wcn_rvv_lane(__riscv_vfredusum_vs_f32m1_f32m1(mul3, __riscv_vfmv_v_f_f32m1(0.0f, 1), vl), vl, vl);
+    float x = wcn_rvv_lane(__riscv_vfredusum_vs_f32m1_f32m1(mul0, __riscv_vfmv_v_f_f32m1(0.0f, 1), vl), 0, vl);
+    float y = wcn_rvv_lane(__riscv_vfredusum_vs_f32m1_f32m1(mul1, __riscv_vfmv_v_f_f32m1(0.0f, 1), vl), 0, vl);
+    float z = wcn_rvv_lane(__riscv_vfredusum_vs_f32m1_f32m1(mul2, __riscv_vfmv_v_f_f32m1(0.0f, 1), vl), 0, vl);
+    float w = wcn_rvv_lane(__riscv_vfredusum_vs_f32m1_f32m1(mul3, __riscv_vfmv_v_f_f32m1(0.0f, 1), vl), 0, vl);
 
     dst->v[0] = x;
     dst->v[1] = y;
